@@ -1,0 +1,247 @@
+{
+ "ten": "n008_3",
+ "ghi_chu": "Dữ liệu sinh, hạt giống 8003",
+ "don_vi_tien": "nghin dong",
+ "dot": [
+  {
+   "ma": "D1",
+   "ngay": "18/12/2026",
+   "so_ma_freeship": 1
+  },
+  {
+   "ma": "D2",
+   "ngay": "25/12/2026",
+   "so_ma_freeship": 1
+  },
+  {
+   "ma": "D3",
+   "ngay": "01/01/2027",
+   "so_ma_freeship": 1
+  },
+  {
+   "ma": "D4",
+   "ngay": "15/01/2027",
+   "so_ma_freeship": 1
+  },
+  {
+   "ma": "D5",
+   "ngay": "25/01/2027",
+   "so_ma_freeship": 1
+  }
+ ],
+ "freeship": {
+  "giam_toi_da": 40,
+  "don_toi_thieu": 50
+ },
+ "shop": [
+  {
+   "ma": "S1",
+   "nhom": "Trang trí Noel",
+   "phi_ship": 40,
+   "so_ngay_giao": 5
+  },
+  {
+   "ma": "S2",
+   "nhom": "Hạt, trái cây sấy",
+   "phi_ship": 30,
+   "so_ngay_giao": 5
+  },
+  {
+   "ma": "S3",
+   "nhom": "Hạt, trái cây sấy",
+   "phi_ship": 25,
+   "so_ngay_giao": 4
+  }
+ ],
+ "mon": [
+  {
+   "ma": 1,
+   "ten": "Trang trí Noel",
+   "shop": "S1",
+   "gia": {
+    "D1": 80,
+    "D2": null,
+    "D3": null,
+    "D4": null,
+    "D5": null
+   }
+  },
+  {
+   "ma": 2,
+   "ten": "Trang trí Noel",
+   "shop": "S1",
+   "gia": {
+    "D1": 137,
+    "D2": null,
+    "D3": null,
+    "D4": null,
+    "D5": null
+   }
+  },
+  {
+   "ma": 3,
+   "ten": "Hạt, trái cây sấy",
+   "shop": "S2",
+   "gia": {
+    "D1": 122,
+    "D2": 113,
+    "D3": 117,
+    "D4": 114,
+    "D5": 116
+   }
+  },
+  {
+   "ma": 4,
+   "ten": "Hạt, trái cây sấy",
+   "shop": "S3",
+   "gia": {
+    "D1": 66,
+    "D2": 63,
+    "D3": 63,
+    "D4": 62,
+    "D5": 60
+   }
+  },
+  {
+   "ma": 5,
+   "ten": "Hạt, trái cây sấy",
+   "shop": "S2",
+   "gia": {
+    "D1": 83,
+    "D2": 81,
+    "D3": 80,
+    "D4": 72,
+    "D5": 83
+   }
+  },
+  {
+   "ma": 6,
+   "ten": "Hạt, trái cây sấy",
+   "shop": "S2",
+   "gia": {
+    "D1": 47,
+    "D2": 44,
+    "D3": 43,
+    "D4": 47,
+    "D5": 49
+   }
+  },
+  {
+   "ma": 7,
+   "ten": "Hạt, trái cây sấy",
+   "shop": "S3",
+   "gia": {
+    "D1": 51,
+    "D2": 49,
+    "D3": 47,
+    "D4": 43,
+    "D5": 49
+   }
+  },
+  {
+   "ma": 8,
+   "ten": "Hạt, trái cây sấy",
+   "shop": "S3",
+   "gia": {
+    "D1": 55,
+    "D2": 54,
+    "D3": 54,
+    "D4": null,
+    "D5": null
+   }
+  }
+ ],
+ "voucher": [
+  {
+   "ma": "V1",
+   "dot": "D1",
+   "don_toi_thieu": 130,
+   "ti_le": 1,
+   "giam_toi_da": 15
+  },
+  {
+   "ma": "V2",
+   "dot": "D1",
+   "don_toi_thieu": 100,
+   "ti_le": 0.12,
+   "giam_toi_da": 15
+  },
+  {
+   "ma": "V3",
+   "dot": "D2",
+   "don_toi_thieu": 130,
+   "ti_le": 1,
+   "giam_toi_da": 15
+  },
+  {
+   "ma": "V4",
+   "dot": "D2",
+   "don_toi_thieu": 260,
+   "ti_le": 1,
+   "giam_toi_da": 25
+  },
+  {
+   "ma": "V5",
+   "dot": "D3",
+   "don_toi_thieu": 100,
+   "ti_le": 0.08,
+   "giam_toi_da": 10
+  },
+  {
+   "ma": "V6",
+   "dot": "D3",
+   "don_toi_thieu": 190,
+   "ti_le": 1,
+   "giam_toi_da": 20
+  },
+  {
+   "ma": "V7",
+   "dot": "D3",
+   "don_toi_thieu": 190,
+   "ti_le": 1,
+   "giam_toi_da": 20
+  },
+  {
+   "ma": "V8",
+   "dot": "D4",
+   "don_toi_thieu": 130,
+   "ti_le": 1,
+   "giam_toi_da": 15
+  },
+  {
+   "ma": "V9",
+   "dot": "D4",
+   "don_toi_thieu": 100,
+   "ti_le": 1,
+   "giam_toi_da": 10
+  },
+  {
+   "ma": "V10",
+   "dot": "D4",
+   "don_toi_thieu": 190,
+   "ti_le": 1,
+   "giam_toi_da": 20
+  },
+  {
+   "ma": "V11",
+   "dot": "D5",
+   "don_toi_thieu": 130,
+   "ti_le": 0.12,
+   "giam_toi_da": 15
+  },
+  {
+   "ma": "V12",
+   "dot": "D5",
+   "don_toi_thieu": 130,
+   "ti_le": 0.1,
+   "giam_toi_da": 15
+  },
+  {
+   "ma": "V13",
+   "dot": "D5",
+   "don_toi_thieu": 190,
+   "ti_le": 1,
+   "giam_toi_da": 20
+  }
+ ]
+}

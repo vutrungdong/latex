@@ -1,0 +1,164 @@
+{
+ "ten": "Ví dụ 8 món",
+ "ghi_chu": "Số liệu minh hoạ, dùng trong mục 2.2 của báo cáo. Toi uu = 1026.6",
+ "don_vi_tien": "nghin dong",
+ "dot": [
+  {
+   "ma": "D1",
+   "ngay": "18/12/2026",
+   "so_ma_freeship": 1
+  },
+  {
+   "ma": "D2",
+   "ngay": "25/12/2026",
+   "so_ma_freeship": 1
+  },
+  {
+   "ma": "D3",
+   "ngay": "15/01/2027",
+   "so_ma_freeship": 1
+  }
+ ],
+ "freeship": {
+  "giam_toi_da": 25,
+  "don_toi_thieu": 50
+ },
+ "shop": [
+  {
+   "ma": "S1",
+   "nhom": "Đồ Noel",
+   "phi_ship": 15,
+   "so_ngay_giao": 3
+  },
+  {
+   "ma": "S2",
+   "nhom": "Bánh mứt, hạt",
+   "phi_ship": 20,
+   "so_ngay_giao": 3
+  },
+  {
+   "ma": "S3",
+   "nhom": "Trang trí Tết",
+   "phi_ship": 15,
+   "so_ngay_giao": 3
+  },
+  {
+   "ma": "S4",
+   "nhom": "Quà Tết",
+   "phi_ship": 25,
+   "so_ngay_giao": 3
+  }
+ ],
+ "mon": [
+  {
+   "ma": 1,
+   "ten": "Hộp quà Noel",
+   "shop": "S1",
+   "gia": {
+    "D1": 180,
+    "D2": null,
+    "D3": null
+   }
+  },
+  {
+   "ma": 2,
+   "ten": "Dây đèn cây thông",
+   "shop": "S1",
+   "gia": {
+    "D1": 85,
+    "D2": null,
+    "D3": null
+   }
+  },
+  {
+   "ma": 3,
+   "ten": "Hộp hạt dinh dưỡng",
+   "shop": "S2",
+   "gia": {
+    "D1": 220,
+    "D2": 205,
+    "D3": 200
+   }
+  },
+  {
+   "ma": 4,
+   "ten": "Hộp mứt",
+   "shop": "S2",
+   "gia": {
+    "D1": 140,
+    "D2": 130,
+    "D3": 135
+   }
+  },
+  {
+   "ma": 5,
+   "ten": "Cành đào giả",
+   "shop": "S3",
+   "gia": {
+    "D1": 125,
+    "D2": 110,
+    "D3": 105
+   }
+  },
+  {
+   "ma": 6,
+   "ten": "Bao lì xì, liễn",
+   "shop": "S3",
+   "gia": {
+    "D1": 70,
+    "D2": 65,
+    "D3": 65
+   }
+  },
+  {
+   "ma": 7,
+   "ten": "Giỏ quà Tết",
+   "shop": "S4",
+   "gia": {
+    "D1": 255,
+    "D2": 255,
+    "D3": 240
+   }
+  },
+  {
+   "ma": 8,
+   "ten": "Trà sen",
+   "shop": "S4",
+   "gia": {
+    "D1": 140,
+    "D2": 125,
+    "D3": 120
+   }
+  }
+ ],
+ "voucher": [
+  {
+   "ma": "V1",
+   "dot": "D1",
+   "don_toi_thieu": 300,
+   "ti_le": 1,
+   "giam_toi_da": 30
+  },
+  {
+   "ma": "V2",
+   "dot": "D2",
+   "don_toi_thieu": 250,
+   "ti_le": 0.1,
+   "giam_toi_da": 40
+  },
+  {
+   "ma": "V3",
+   "dot": "D2",
+   "don_toi_thieu": 400,
+   "ti_le": 0.12,
+   "giam_toi_da": 60
+  },
+  {
+   "ma": "V4",
+   "dot": "D3",
+   "don_toi_thieu": 350,
+   "ti_le": 1,
+   "giam_toi_da": 45
+  }
+ ]
+}

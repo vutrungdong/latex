@@ -1,0 +1,388 @@
+{
+ "ten": "n020_4",
+ "ghi_chu": "Dữ liệu sinh, hạt giống 20004",
+ "don_vi_tien": "nghin dong",
+ "dot": [
+  {
+   "ma": "D1",
+   "ngay": "18/12/2026",
+   "so_ma_freeship": 1
+  },
+  {
+   "ma": "D2",
+   "ngay": "25/12/2026",
+   "so_ma_freeship": 1
+  },
+  {
+   "ma": "D3",
+   "ngay": "01/01/2027",
+   "so_ma_freeship": 1
+  },
+  {
+   "ma": "D4",
+   "ngay": "15/01/2027",
+   "so_ma_freeship": 1
+  },
+  {
+   "ma": "D5",
+   "ngay": "25/01/2027",
+   "so_ma_freeship": 1
+  }
+ ],
+ "freeship": {
+  "giam_toi_da": 40,
+  "don_toi_thieu": 50
+ },
+ "shop": [
+  {
+   "ma": "S1",
+   "nhom": "Trang trí Noel",
+   "phi_ship": 35,
+   "so_ngay_giao": 5
+  },
+  {
+   "ma": "S2",
+   "nhom": "Trang trí Tết",
+   "phi_ship": 25,
+   "so_ngay_giao": 2
+  },
+  {
+   "ma": "S3",
+   "nhom": "Trà, cà phê, nước",
+   "phi_ship": 35,
+   "so_ngay_giao": 4
+  },
+  {
+   "ma": "S4",
+   "nhom": "Thời trang Tết",
+   "phi_ship": 40,
+   "so_ngay_giao": 5
+  },
+  {
+   "ma": "S5",
+   "nhom": "Bánh mứt, kẹo",
+   "phi_ship": 20,
+   "so_ngay_giao": 5
+  },
+  {
+   "ma": "S6",
+   "nhom": "Thời trang Tết",
+   "phi_ship": 25,
+   "so_ngay_giao": 4
+  }
+ ],
+ "mon": [
+  {
+   "ma": 1,
+   "ten": "Trang trí Noel",
+   "shop": "S1",
+   "gia": {
+    "D1": 117,
+    "D2": null,
+    "D3": null,
+    "D4": null,
+    "D5": null
+   }
+  },
+  {
+   "ma": 2,
+   "ten": "Trang trí Noel",
+   "shop": "S1",
+   "gia": {
+    "D1": 123,
+    "D2": null,
+    "D3": null,
+    "D4": null,
+    "D5": null
+   }
+  },
+  {
+   "ma": 3,
+   "ten": "Trang trí Noel",
+   "shop": "S1",
+   "gia": {
+    "D1": 105,
+    "D2": null,
+    "D3": null,
+    "D4": null,
+    "D5": null
+   }
+  },
+  {
+   "ma": 4,
+   "ten": "Trang trí Noel",
+   "shop": "S1",
+   "gia": {
+    "D1": 53,
+    "D2": null,
+    "D3": null,
+    "D4": null,
+    "D5": null
+   }
+  },
+  {
+   "ma": 5,
+   "ten": "Bánh mứt, kẹo",
+   "shop": "S5",
+   "gia": {
+    "D1": 211,
+    "D2": 198,
+    "D3": 196,
+    "D4": 200,
+    "D5": 196
+   }
+  },
+  {
+   "ma": 6,
+   "ten": "Thời trang Tết",
+   "shop": "S6",
+   "gia": {
+    "D1": 143,
+    "D2": 141,
+    "D3": 132,
+    "D4": 139,
+    "D5": 146
+   }
+  },
+  {
+   "ma": 7,
+   "ten": "Trà, cà phê, nước",
+   "shop": "S3",
+   "gia": {
+    "D1": 87,
+    "D2": 82,
+    "D3": 83,
+    "D4": null,
+    "D5": null
+   }
+  },
+  {
+   "ma": 8,
+   "ten": "Trà, cà phê, nước",
+   "shop": "S3",
+   "gia": {
+    "D1": 131,
+    "D2": 130,
+    "D3": 130,
+    "D4": 123,
+    "D5": 128
+   }
+  },
+  {
+   "ma": 9,
+   "ten": "Thời trang Tết",
+   "shop": "S6",
+   "gia": {
+    "D1": 470,
+    "D2": 454,
+    "D3": 446,
+    "D4": 459,
+    "D5": 477
+   }
+  },
+  {
+   "ma": 10,
+   "ten": "Thời trang Tết",
+   "shop": "S6",
+   "gia": {
+    "D1": 466,
+    "D2": 446,
+    "D3": 440,
+    "D4": 427,
+    "D5": 431
+   }
+  },
+  {
+   "ma": 11,
+   "ten": "Bánh mứt, kẹo",
+   "shop": "S5",
+   "gia": {
+    "D1": 130,
+    "D2": 126,
+    "D3": 130,
+    "D4": 121,
+    "D5": 126
+   }
+  },
+  {
+   "ma": 12,
+   "ten": "Bánh mứt, kẹo",
+   "shop": "S5",
+   "gia": {
+    "D1": 106,
+    "D2": 97,
+    "D3": 103,
+    "D4": 95,
+    "D5": 109
+   }
+  },
+  {
+   "ma": 13,
+   "ten": "Trà, cà phê, nước",
+   "shop": "S3",
+   "gia": {
+    "D1": 155,
+    "D2": 149,
+    "D3": 146,
+    "D4": 149,
+    "D5": 149
+   }
+  },
+  {
+   "ma": 14,
+   "ten": "Thời trang Tết",
+   "shop": "S4",
+   "gia": {
+    "D1": 208,
+    "D2": 193,
+    "D3": 194,
+    "D4": 200,
+    "D5": 207
+   }
+  },
+  {
+   "ma": 15,
+   "ten": "Trang trí Tết",
+   "shop": "S2",
+   "gia": {
+    "D1": 108,
+    "D2": 98,
+    "D3": 103,
+    "D4": 100,
+    "D5": 102
+   }
+  },
+  {
+   "ma": 16,
+   "ten": "Thời trang Tết",
+   "shop": "S4",
+   "gia": {
+    "D1": 212,
+    "D2": 195,
+    "D3": 207,
+    "D4": 208,
+    "D5": 203
+   }
+  },
+  {
+   "ma": 17,
+   "ten": "Trang trí Tết",
+   "shop": "S2",
+   "gia": {
+    "D1": 65,
+    "D2": 59,
+    "D3": 62,
+    "D4": 61,
+    "D5": 65
+   }
+  },
+  {
+   "ma": 18,
+   "ten": "Thời trang Tết",
+   "shop": "S4",
+   "gia": {
+    "D1": 214,
+    "D2": 193,
+    "D3": 209,
+    "D4": 212,
+    "D5": 203
+   }
+  },
+  {
+   "ma": 19,
+   "ten": "Bánh mứt, kẹo",
+   "shop": "S5",
+   "gia": {
+    "D1": 71,
+    "D2": 64,
+    "D3": 70,
+    "D4": 65,
+    "D5": 71
+   }
+  },
+  {
+   "ma": 20,
+   "ten": "Trang trí Tết",
+   "shop": "S2",
+   "gia": {
+    "D1": 92,
+    "D2": 83,
+    "D3": 84,
+    "D4": 88,
+    "D5": 93
+   }
+  }
+ ],
+ "voucher": [
+  {
+   "ma": "V1",
+   "dot": "D1",
+   "don_toi_thieu": 820,
+   "ti_le": 1,
+   "giam_toi_da": 85
+  },
+  {
+   "ma": "V2",
+   "dot": "D1",
+   "don_toi_thieu": 490,
+   "ti_le": 0.1,
+   "giam_toi_da": 65
+  },
+  {
+   "ma": "V3",
+   "dot": "D2",
+   "don_toi_thieu": 820,
+   "ti_le": 0.15,
+   "giam_toi_da": 175
+  },
+  {
+   "ma": "V4",
+   "dot": "D2",
+   "don_toi_thieu": 1310,
+   "ti_le": 0.08,
+   "giam_toi_da": 115
+  },
+  {
+   "ma": "V5",
+   "dot": "D3",
+   "don_toi_thieu": 980,
+   "ti_le": 0.12,
+   "giam_toi_da": 140
+  },
+  {
+   "ma": "V6",
+   "dot": "D3",
+   "don_toi_thieu": 1310,
+   "ti_le": 1,
+   "giam_toi_da": 135
+  },
+  {
+   "ma": "V7",
+   "dot": "D4",
+   "don_toi_thieu": 980,
+   "ti_le": 1,
+   "giam_toi_da": 85
+  },
+  {
+   "ma": "V8",
+   "dot": "D4",
+   "don_toi_thieu": 980,
+   "ti_le": 1,
+   "giam_toi_da": 100
+  },
+  {
+   "ma": "V9",
+   "dot": "D5",
+   "don_toi_thieu": 490,
+   "ti_le": 1,
+   "giam_toi_da": 50
+  },
+  {
+   "ma": "V10",
+   "dot": "D5",
+   "don_toi_thieu": 980,
+   "ti_le": 1,
+   "giam_toi_da": 105
+  }
+ ]
+}

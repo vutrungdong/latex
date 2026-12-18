@@ -1,0 +1,281 @@
+{
+ "ten": "n012_4",
+ "ghi_chu": "Dữ liệu sinh, hạt giống 12004",
+ "don_vi_tien": "nghin dong",
+ "dot": [
+  {
+   "ma": "D1",
+   "ngay": "18/12/2026",
+   "so_ma_freeship": 1
+  },
+  {
+   "ma": "D2",
+   "ngay": "25/12/2026",
+   "so_ma_freeship": 1
+  },
+  {
+   "ma": "D3",
+   "ngay": "01/01/2027",
+   "so_ma_freeship": 1
+  },
+  {
+   "ma": "D4",
+   "ngay": "15/01/2027",
+   "so_ma_freeship": 1
+  },
+  {
+   "ma": "D5",
+   "ngay": "25/01/2027",
+   "so_ma_freeship": 1
+  }
+ ],
+ "freeship": {
+  "giam_toi_da": 40,
+  "don_toi_thieu": 50
+ },
+ "shop": [
+  {
+   "ma": "S1",
+   "nhom": "Trang trí Noel",
+   "phi_ship": 30,
+   "so_ngay_giao": 2
+  },
+  {
+   "ma": "S2",
+   "nhom": "Đồ gia dụng",
+   "phi_ship": 30,
+   "so_ngay_giao": 5
+  },
+  {
+   "ma": "S3",
+   "nhom": "Thời trang Tết",
+   "phi_ship": 30,
+   "so_ngay_giao": 4
+  }
+ ],
+ "mon": [
+  {
+   "ma": 1,
+   "ten": "Trang trí Noel",
+   "shop": "S1",
+   "gia": {
+    "D1": 110,
+    "D2": null,
+    "D3": null,
+    "D4": null,
+    "D5": null
+   }
+  },
+  {
+   "ma": 2,
+   "ten": "Trang trí Noel",
+   "shop": "S1",
+   "gia": {
+    "D1": 82,
+    "D2": null,
+    "D3": null,
+    "D4": null,
+    "D5": null
+   }
+  },
+  {
+   "ma": 3,
+   "ten": "Đồ gia dụng",
+   "shop": "S2",
+   "gia": {
+    "D1": 89,
+    "D2": 87,
+    "D3": 85,
+    "D4": 81,
+    "D5": 85
+   }
+  },
+  {
+   "ma": 4,
+   "ten": "Thời trang Tết",
+   "shop": "S3",
+   "gia": {
+    "D1": 277,
+    "D2": 256,
+    "D3": 256,
+    "D4": 264,
+    "D5": 251
+   }
+  },
+  {
+   "ma": 5,
+   "ten": "Đồ gia dụng",
+   "shop": "S2",
+   "gia": {
+    "D1": 327,
+    "D2": 308,
+    "D3": 316,
+    "D4": null,
+    "D5": null
+   }
+  },
+  {
+   "ma": 6,
+   "ten": "Thời trang Tết",
+   "shop": "S3",
+   "gia": {
+    "D1": 245,
+    "D2": 244,
+    "D3": 230,
+    "D4": 243,
+    "D5": 242
+   }
+  },
+  {
+   "ma": 7,
+   "ten": "Thời trang Tết",
+   "shop": "S3",
+   "gia": {
+    "D1": 125,
+    "D2": 119,
+    "D3": 116,
+    "D4": 124,
+    "D5": 114
+   }
+  },
+  {
+   "ma": 8,
+   "ten": "Thời trang Tết",
+   "shop": "S3",
+   "gia": {
+    "D1": 365,
+    "D2": 358,
+    "D3": 351,
+    "D4": 359,
+    "D5": 342
+   }
+  },
+  {
+   "ma": 9,
+   "ten": "Thời trang Tết",
+   "shop": "S3",
+   "gia": {
+    "D1": 457,
+    "D2": 422,
+    "D3": 456,
+    "D4": 417,
+    "D5": 443
+   }
+  },
+  {
+   "ma": 10,
+   "ten": "Thời trang Tết",
+   "shop": "S3",
+   "gia": {
+    "D1": 431,
+    "D2": 408,
+    "D3": 420,
+    "D4": 400,
+    "D5": 400
+   }
+  },
+  {
+   "ma": 11,
+   "ten": "Đồ gia dụng",
+   "shop": "S2",
+   "gia": {
+    "D1": 294,
+    "D2": 292,
+    "D3": 289,
+    "D4": 271,
+    "D5": 271
+   }
+  },
+  {
+   "ma": 12,
+   "ten": "Thời trang Tết",
+   "shop": "S3",
+   "gia": {
+    "D1": 321,
+    "D2": 319,
+    "D3": 316,
+    "D4": 317,
+    "D5": 304
+   }
+  }
+ ],
+ "voucher": [
+  {
+   "ma": "V1",
+   "dot": "D1",
+   "don_toi_thieu": 940,
+   "ti_le": 1,
+   "giam_toi_da": 95
+  },
+  {
+   "ma": "V2",
+   "dot": "D1",
+   "don_toi_thieu": 940,
+   "ti_le": 0.1,
+   "giam_toi_da": 105
+  },
+  {
+   "ma": "V3",
+   "dot": "D2",
+   "don_toi_thieu": 620,
+   "ti_le": 0.15,
+   "giam_toi_da": 115
+  },
+  {
+   "ma": "V4",
+   "dot": "D2",
+   "don_toi_thieu": 620,
+   "ti_le": 0.15,
+   "giam_toi_da": 95
+  },
+  {
+   "ma": "V5",
+   "dot": "D3",
+   "don_toi_thieu": 620,
+   "ti_le": 1,
+   "giam_toi_da": 50
+  },
+  {
+   "ma": "V6",
+   "dot": "D3",
+   "don_toi_thieu": 620,
+   "ti_le": 1,
+   "giam_toi_da": 55
+  },
+  {
+   "ma": "V7",
+   "dot": "D4",
+   "don_toi_thieu": 470,
+   "ti_le": 0.12,
+   "giam_toi_da": 75
+  },
+  {
+   "ma": "V8",
+   "dot": "D4",
+   "don_toi_thieu": 940,
+   "ti_le": 1,
+   "giam_toi_da": 80
+  },
+  {
+   "ma": "V9",
+   "dot": "D5",
+   "don_toi_thieu": 940,
+   "ti_le": 0.1,
+   "giam_toi_da": 135
+  },
+  {
+   "ma": "V10",
+   "dot": "D5",
+   "don_toi_thieu": 620,
+   "ti_le": 0.08,
+   "giam_toi_da": 50
+  },
+  {
+   "ma": "V11",
+   "dot": "D5",
+   "don_toi_thieu": 940,
+   "ti_le": 0.1,
+   "giam_toi_da": 110
+  }
+ ]
+}

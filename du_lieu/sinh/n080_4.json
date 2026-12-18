@@ -1,0 +1,1231 @@
+{
+ "ten": "n080_4",
+ "ghi_chu": "Dữ liệu sinh, hạt giống 80004",
+ "don_vi_tien": "nghin dong",
+ "dot": [
+  {
+   "ma": "D1",
+   "ngay": "18/12/2026",
+   "so_ma_freeship": 1
+  },
+  {
+   "ma": "D2",
+   "ngay": "25/12/2026",
+   "so_ma_freeship": 1
+  },
+  {
+   "ma": "D3",
+   "ngay": "01/01/2027",
+   "so_ma_freeship": 1
+  },
+  {
+   "ma": "D4",
+   "ngay": "15/01/2027",
+   "so_ma_freeship": 1
+  },
+  {
+   "ma": "D5",
+   "ngay": "25/01/2027",
+   "so_ma_freeship": 1
+  }
+ ],
+ "freeship": {
+  "giam_toi_da": 40,
+  "don_toi_thieu": 50
+ },
+ "shop": [
+  {
+   "ma": "S1",
+   "nhom": "Quà Noel",
+   "phi_ship": 35,
+   "so_ngay_giao": 2
+  },
+  {
+   "ma": "S2",
+   "nhom": "Quà Noel",
+   "phi_ship": 25,
+   "so_ngay_giao": 4
+  },
+  {
+   "ma": "S3",
+   "nhom": "Trang trí Noel",
+   "phi_ship": 20,
+   "so_ngay_giao": 3
+  },
+  {
+   "ma": "S4",
+   "nhom": "Trang trí Noel",
+   "phi_ship": 40,
+   "so_ngay_giao": 2
+  },
+  {
+   "ma": "S5",
+   "nhom": "Trang trí Noel",
+   "phi_ship": 35,
+   "so_ngay_giao": 2
+  },
+  {
+   "ma": "S6",
+   "nhom": "Trà, cà phê, nước",
+   "phi_ship": 25,
+   "so_ngay_giao": 5
+  },
+  {
+   "ma": "S7",
+   "nhom": "Giỏ quà Tết",
+   "phi_ship": 40,
+   "so_ngay_giao": 5
+  },
+  {
+   "ma": "S8",
+   "nhom": "Thời trang Tết",
+   "phi_ship": 25,
+   "so_ngay_giao": 5
+  },
+  {
+   "ma": "S9",
+   "nhom": "Thời trang Tết",
+   "phi_ship": 45,
+   "so_ngay_giao": 5
+  },
+  {
+   "ma": "S10",
+   "nhom": "Trang trí Tết",
+   "phi_ship": 30,
+   "so_ngay_giao": 4
+  },
+  {
+   "ma": "S11",
+   "nhom": "Giỏ quà Tết",
+   "phi_ship": 30,
+   "so_ngay_giao": 3
+  },
+  {
+   "ma": "S12",
+   "nhom": "Đồ gia dụng",
+   "phi_ship": 35,
+   "so_ngay_giao": 2
+  },
+  {
+   "ma": "S13",
+   "nhom": "Đồ gia dụng",
+   "phi_ship": 35,
+   "so_ngay_giao": 3
+  },
+  {
+   "ma": "S14",
+   "nhom": "Hạt, trái cây sấy",
+   "phi_ship": 25,
+   "so_ngay_giao": 2
+  },
+  {
+   "ma": "S15",
+   "nhom": "Đồ gia dụng",
+   "phi_ship": 30,
+   "so_ngay_giao": 3
+  },
+  {
+   "ma": "S16",
+   "nhom": "Trà, cà phê, nước",
+   "phi_ship": 20,
+   "so_ngay_giao": 3
+  },
+  {
+   "ma": "S17",
+   "nhom": "Trang trí Tết",
+   "phi_ship": 40,
+   "so_ngay_giao": 2
+  },
+  {
+   "ma": "S18",
+   "nhom": "Giỏ quà Tết",
+   "phi_ship": 35,
+   "so_ngay_giao": 4
+  },
+  {
+   "ma": "S19",
+   "nhom": "Giỏ quà Tết",
+   "phi_ship": 40,
+   "so_ngay_giao": 3
+  },
+  {
+   "ma": "S20",
+   "nhom": "Đồ gia dụng",
+   "phi_ship": 40,
+   "so_ngay_giao": 5
+  },
+  {
+   "ma": "S21",
+   "nhom": "Bánh mứt, kẹo",
+   "phi_ship": 20,
+   "so_ngay_giao": 4
+  },
+  {
+   "ma": "S22",
+   "nhom": "Giỏ quà Tết",
+   "phi_ship": 35,
+   "so_ngay_giao": 5
+  },
+  {
+   "ma": "S23",
+   "nhom": "Trà, cà phê, nước",
+   "phi_ship": 30,
+   "so_ngay_giao": 3
+  }
+ ],
+ "mon": [
+  {
+   "ma": 1,
+   "ten": "Quà Noel",
+   "shop": "S1",
+   "gia": {
+    "D1": 299,
+    "D2": null,
+    "D3": null,
+    "D4": null,
+    "D5": null
+   }
+  },
+  {
+   "ma": 2,
+   "ten": "Trang trí Noel",
+   "shop": "S4",
+   "gia": {
+    "D1": 103,
+    "D2": null,
+    "D3": null,
+    "D4": null,
+    "D5": null
+   }
+  },
+  {
+   "ma": 3,
+   "ten": "Trang trí Noel",
+   "shop": "S4",
+   "gia": {
+    "D1": 67,
+    "D2": null,
+    "D3": null,
+    "D4": null,
+    "D5": null
+   }
+  },
+  {
+   "ma": 4,
+   "ten": "Trang trí Noel",
+   "shop": "S5",
+   "gia": {
+    "D1": 71,
+    "D2": null,
+    "D3": null,
+    "D4": null,
+    "D5": null
+   }
+  },
+  {
+   "ma": 5,
+   "ten": "Trang trí Noel",
+   "shop": "S4",
+   "gia": {
+    "D1": 53,
+    "D2": null,
+    "D3": null,
+    "D4": null,
+    "D5": null
+   }
+  },
+  {
+   "ma": 6,
+   "ten": "Trang trí Noel",
+   "shop": "S3",
+   "gia": {
+    "D1": 103,
+    "D2": null,
+    "D3": null,
+    "D4": null,
+    "D5": null
+   }
+  },
+  {
+   "ma": 7,
+   "ten": "Quà Noel",
+   "shop": "S1",
+   "gia": {
+    "D1": 230,
+    "D2": null,
+    "D3": null,
+    "D4": null,
+    "D5": null
+   }
+  },
+  {
+   "ma": 8,
+   "ten": "Trang trí Noel",
+   "shop": "S3",
+   "gia": {
+    "D1": 92,
+    "D2": null,
+    "D3": null,
+    "D4": null,
+    "D5": null
+   }
+  },
+  {
+   "ma": 9,
+   "ten": "Quà Noel",
+   "shop": "S2",
+   "gia": {
+    "D1": 185,
+    "D2": null,
+    "D3": null,
+    "D4": null,
+    "D5": null
+   }
+  },
+  {
+   "ma": 10,
+   "ten": "Quà Noel",
+   "shop": "S1",
+   "gia": {
+    "D1": 315,
+    "D2": null,
+    "D3": null,
+    "D4": null,
+    "D5": null
+   }
+  },
+  {
+   "ma": 11,
+   "ten": "Trang trí Noel",
+   "shop": "S4",
+   "gia": {
+    "D1": 95,
+    "D2": null,
+    "D3": null,
+    "D4": null,
+    "D5": null
+   }
+  },
+  {
+   "ma": 12,
+   "ten": "Trang trí Noel",
+   "shop": "S5",
+   "gia": {
+    "D1": 129,
+    "D2": null,
+    "D3": null,
+    "D4": null,
+    "D5": null
+   }
+  },
+  {
+   "ma": 13,
+   "ten": "Quà Noel",
+   "shop": "S1",
+   "gia": {
+    "D1": 317,
+    "D2": null,
+    "D3": null,
+    "D4": null,
+    "D5": null
+   }
+  },
+  {
+   "ma": 14,
+   "ten": "Trang trí Noel",
+   "shop": "S5",
+   "gia": {
+    "D1": 65,
+    "D2": null,
+    "D3": null,
+    "D4": null,
+    "D5": null
+   }
+  },
+  {
+   "ma": 15,
+   "ten": "Quà Noel",
+   "shop": "S2",
+   "gia": {
+    "D1": 230,
+    "D2": null,
+    "D3": null,
+    "D4": null,
+    "D5": null
+   }
+  },
+  {
+   "ma": 16,
+   "ten": "Trang trí Noel",
+   "shop": "S4",
+   "gia": {
+    "D1": 202,
+    "D2": null,
+    "D3": null,
+    "D4": null,
+    "D5": null
+   }
+  },
+  {
+   "ma": 17,
+   "ten": "Thời trang Tết",
+   "shop": "S8",
+   "gia": {
+    "D1": 254,
+    "D2": 232,
+    "D3": 242,
+    "D4": null,
+    "D5": null
+   }
+  },
+  {
+   "ma": 18,
+   "ten": "Giỏ quà Tết",
+   "shop": "S7",
+   "gia": {
+    "D1": 264,
+    "D2": 241,
+    "D3": 248,
+    "D4": 237,
+    "D5": 263
+   }
+  },
+  {
+   "ma": 19,
+   "ten": "Giỏ quà Tết",
+   "shop": "S19",
+   "gia": {
+    "D1": 599,
+    "D2": 547,
+    "D3": 588,
+    "D4": 573,
+    "D5": 576
+   }
+  },
+  {
+   "ma": 20,
+   "ten": "Trang trí Tết",
+   "shop": "S17",
+   "gia": {
+    "D1": 38,
+    "D2": 35,
+    "D3": 36,
+    "D4": 32,
+    "D5": 38
+   }
+  },
+  {
+   "ma": 21,
+   "ten": "Đồ gia dụng",
+   "shop": "S15",
+   "gia": {
+    "D1": 208,
+    "D2": 193,
+    "D3": 191,
+    "D4": 184,
+    "D5": 193
+   }
+  },
+  {
+   "ma": 22,
+   "ten": "Bánh mứt, kẹo",
+   "shop": "S21",
+   "gia": {
+    "D1": 154,
+    "D2": 144,
+    "D3": 152,
+    "D4": null,
+    "D5": null
+   }
+  },
+  {
+   "ma": 23,
+   "ten": "Giỏ quà Tết",
+   "shop": "S18",
+   "gia": {
+    "D1": 523,
+    "D2": 476,
+    "D3": 488,
+    "D4": 457,
+    "D5": 502
+   }
+  },
+  {
+   "ma": 24,
+   "ten": "Đồ gia dụng",
+   "shop": "S20",
+   "gia": {
+    "D1": 69,
+    "D2": 63,
+    "D3": 67,
+    "D4": 60,
+    "D5": 68
+   }
+  },
+  {
+   "ma": 25,
+   "ten": "Thời trang Tết",
+   "shop": "S8",
+   "gia": {
+    "D1": 131,
+    "D2": 123,
+    "D3": 130,
+    "D4": 121,
+    "D5": 137
+   }
+  },
+  {
+   "ma": 26,
+   "ten": "Giỏ quà Tết",
+   "shop": "S11",
+   "gia": {
+    "D1": 233,
+    "D2": 226,
+    "D3": 231,
+    "D4": 211,
+    "D5": 225
+   }
+  },
+  {
+   "ma": 27,
+   "ten": "Trang trí Tết",
+   "shop": "S10",
+   "gia": {
+    "D1": 96,
+    "D2": 93,
+    "D3": 95,
+    "D4": 83,
+    "D5": 90
+   }
+  },
+  {
+   "ma": 28,
+   "ten": "Đồ gia dụng",
+   "shop": "S15",
+   "gia": {
+    "D1": 74,
+    "D2": 69,
+    "D3": 70,
+    "D4": 63,
+    "D5": 71
+   }
+  },
+  {
+   "ma": 29,
+   "ten": "Bánh mứt, kẹo",
+   "shop": "S21",
+   "gia": {
+    "D1": 89,
+    "D2": 82,
+    "D3": 82,
+    "D4": 83,
+    "D5": 91
+   }
+  },
+  {
+   "ma": 30,
+   "ten": "Trà, cà phê, nước",
+   "shop": "S16",
+   "gia": {
+    "D1": 122,
+    "D2": 116,
+    "D3": 117,
+    "D4": null,
+    "D5": null
+   }
+  },
+  {
+   "ma": 31,
+   "ten": "Giỏ quà Tết",
+   "shop": "S19",
+   "gia": {
+    "D1": 417,
+    "D2": 376,
+    "D3": 402,
+    "D4": 366,
+    "D5": 409
+   }
+  },
+  {
+   "ma": 32,
+   "ten": "Đồ gia dụng",
+   "shop": "S20",
+   "gia": {
+    "D1": 387,
+    "D2": 358,
+    "D3": 365,
+    "D4": 352,
+    "D5": 355
+   }
+  },
+  {
+   "ma": 33,
+   "ten": "Thời trang Tết",
+   "shop": "S8",
+   "gia": {
+    "D1": 252,
+    "D2": 247,
+    "D3": 250,
+    "D4": 223,
+    "D5": 243
+   }
+  },
+  {
+   "ma": 34,
+   "ten": "Trà, cà phê, nước",
+   "shop": "S16",
+   "gia": {
+    "D1": 167,
+    "D2": 154,
+    "D3": 156,
+    "D4": null,
+    "D5": null
+   }
+  },
+  {
+   "ma": 35,
+   "ten": "Trang trí Tết",
+   "shop": "S10",
+   "gia": {
+    "D1": 26,
+    "D2": 24,
+    "D3": 25,
+    "D4": 26,
+    "D5": 26
+   }
+  },
+  {
+   "ma": 36,
+   "ten": "Đồ gia dụng",
+   "shop": "S12",
+   "gia": {
+    "D1": 364,
+    "D2": 337,
+    "D3": 341,
+    "D4": 333,
+    "D5": 342
+   }
+  },
+  {
+   "ma": 37,
+   "ten": "Giỏ quà Tết",
+   "shop": "S18",
+   "gia": {
+    "D1": 195,
+    "D2": 187,
+    "D3": 193,
+    "D4": 175,
+    "D5": 201
+   }
+  },
+  {
+   "ma": 38,
+   "ten": "Đồ gia dụng",
+   "shop": "S12",
+   "gia": {
+    "D1": 183,
+    "D2": 171,
+    "D3": 174,
+    "D4": 179,
+    "D5": 170
+   }
+  },
+  {
+   "ma": 39,
+   "ten": "Giỏ quà Tết",
+   "shop": "S11",
+   "gia": {
+    "D1": 554,
+    "D2": 499,
+    "D3": 534,
+    "D4": 511,
+    "D5": 561
+   }
+  },
+  {
+   "ma": 40,
+   "ten": "Thời trang Tết",
+   "shop": "S8",
+   "gia": {
+    "D1": 167,
+    "D2": 152,
+    "D3": 158,
+    "D4": 158,
+    "D5": 157
+   }
+  },
+  {
+   "ma": 41,
+   "ten": "Giỏ quà Tết",
+   "shop": "S19",
+   "gia": {
+    "D1": 429,
+    "D2": 390,
+    "D3": 412,
+    "D4": 367,
+    "D5": 426
+   }
+  },
+  {
+   "ma": 42,
+   "ten": "Thời trang Tết",
+   "shop": "S8",
+   "gia": {
+    "D1": 283,
+    "D2": 279,
+    "D3": 281,
+    "D4": null,
+    "D5": null
+   }
+  },
+  {
+   "ma": 43,
+   "ten": "Trà, cà phê, nước",
+   "shop": "S23",
+   "gia": {
+    "D1": 176,
+    "D2": 172,
+    "D3": 168,
+    "D4": null,
+    "D5": null
+   }
+  },
+  {
+   "ma": 44,
+   "ten": "Trang trí Tết",
+   "shop": "S10",
+   "gia": {
+    "D1": 28,
+    "D2": 26,
+    "D3": 27,
+    "D4": 25,
+    "D5": 27
+   }
+  },
+  {
+   "ma": 45,
+   "ten": "Giỏ quà Tết",
+   "shop": "S7",
+   "gia": {
+    "D1": 560,
+    "D2": 511,
+    "D3": 555,
+    "D4": null,
+    "D5": null
+   }
+  },
+  {
+   "ma": 46,
+   "ten": "Trà, cà phê, nước",
+   "shop": "S6",
+   "gia": {
+    "D1": 60,
+    "D2": 60,
+    "D3": 57,
+    "D4": 54,
+    "D5": 58
+   }
+  },
+  {
+   "ma": 47,
+   "ten": "Trà, cà phê, nước",
+   "shop": "S16",
+   "gia": {
+    "D1": 102,
+    "D2": 93,
+    "D3": 99,
+    "D4": 89,
+    "D5": 93
+   }
+  },
+  {
+   "ma": 48,
+   "ten": "Trang trí Tết",
+   "shop": "S17",
+   "gia": {
+    "D1": 84,
+    "D2": 79,
+    "D3": 79,
+    "D4": null,
+    "D5": null
+   }
+  },
+  {
+   "ma": 49,
+   "ten": "Giỏ quà Tết",
+   "shop": "S18",
+   "gia": {
+    "D1": 376,
+    "D2": 373,
+    "D3": 368,
+    "D4": 364,
+    "D5": 376
+   }
+  },
+  {
+   "ma": 50,
+   "ten": "Thời trang Tết",
+   "shop": "S8",
+   "gia": {
+    "D1": 141,
+    "D2": 136,
+    "D3": 137,
+    "D4": 125,
+    "D5": 139
+   }
+  },
+  {
+   "ma": 51,
+   "ten": "Giỏ quà Tết",
+   "shop": "S19",
+   "gia": {
+    "D1": 277,
+    "D2": 255,
+    "D3": 270,
+    "D4": 241,
+    "D5": 266
+   }
+  },
+  {
+   "ma": 52,
+   "ten": "Giỏ quà Tết",
+   "shop": "S19",
+   "gia": {
+    "D1": 273,
+    "D2": 266,
+    "D3": 263,
+    "D4": 240,
+    "D5": 253
+   }
+  },
+  {
+   "ma": 53,
+   "ten": "Giỏ quà Tết",
+   "shop": "S7",
+   "gia": {
+    "D1": 389,
+    "D2": 367,
+    "D3": 383,
+    "D4": 360,
+    "D5": 393
+   }
+  },
+  {
+   "ma": 54,
+   "ten": "Thời trang Tết",
+   "shop": "S9",
+   "gia": {
+    "D1": 136,
+    "D2": 125,
+    "D3": 133,
+    "D4": 120,
+    "D5": 133
+   }
+  },
+  {
+   "ma": 55,
+   "ten": "Trang trí Tết",
+   "shop": "S10",
+   "gia": {
+    "D1": 31,
+    "D2": 30,
+    "D3": 28,
+    "D4": 30,
+    "D5": 28
+   }
+  },
+  {
+   "ma": 56,
+   "ten": "Trà, cà phê, nước",
+   "shop": "S23",
+   "gia": {
+    "D1": 106,
+    "D2": 102,
+    "D3": 102,
+    "D4": 106,
+    "D5": 97
+   }
+  },
+  {
+   "ma": 57,
+   "ten": "Giỏ quà Tết",
+   "shop": "S22",
+   "gia": {
+    "D1": 272,
+    "D2": 271,
+    "D3": 255,
+    "D4": 271,
+    "D5": 273
+   }
+  },
+  {
+   "ma": 58,
+   "ten": "Trà, cà phê, nước",
+   "shop": "S23",
+   "gia": {
+    "D1": 69,
+    "D2": 64,
+    "D3": 67,
+    "D4": 60,
+    "D5": 71
+   }
+  },
+  {
+   "ma": 59,
+   "ten": "Thời trang Tết",
+   "shop": "S8",
+   "gia": {
+    "D1": 242,
+    "D2": 229,
+    "D3": 226,
+    "D4": 213,
+    "D5": 224
+   }
+  },
+  {
+   "ma": 60,
+   "ten": "Hạt, trái cây sấy",
+   "shop": "S14",
+   "gia": {
+    "D1": 123,
+    "D2": 118,
+    "D3": 114,
+    "D4": null,
+    "D5": null
+   }
+  },
+  {
+   "ma": 61,
+   "ten": "Trang trí Tết",
+   "shop": "S10",
+   "gia": {
+    "D1": 25,
+    "D2": 22,
+    "D3": 23,
+    "D4": 22,
+    "D5": 23
+   }
+  },
+  {
+   "ma": 62,
+   "ten": "Thời trang Tết",
+   "shop": "S8",
+   "gia": {
+    "D1": 174,
+    "D2": 166,
+    "D3": 164,
+    "D4": 158,
+    "D5": 171
+   }
+  },
+  {
+   "ma": 63,
+   "ten": "Đồ gia dụng",
+   "shop": "S15",
+   "gia": {
+    "D1": 68,
+    "D2": 63,
+    "D3": 68,
+    "D4": 65,
+    "D5": 71
+   }
+  },
+  {
+   "ma": 64,
+   "ten": "Giỏ quà Tết",
+   "shop": "S18",
+   "gia": {
+    "D1": 173,
+    "D2": 158,
+    "D3": 168,
+    "D4": 164,
+    "D5": 158
+   }
+  },
+  {
+   "ma": 65,
+   "ten": "Giỏ quà Tết",
+   "shop": "S11",
+   "gia": {
+    "D1": 187,
+    "D2": 185,
+    "D3": 182,
+    "D4": 164,
+    "D5": 189
+   }
+  },
+  {
+   "ma": 66,
+   "ten": "Trang trí Tết",
+   "shop": "S17",
+   "gia": {
+    "D1": 97,
+    "D2": 88,
+    "D3": 93,
+    "D4": 87,
+    "D5": 90
+   }
+  },
+  {
+   "ma": 67,
+   "ten": "Trang trí Tết",
+   "shop": "S10",
+   "gia": {
+    "D1": 21,
+    "D2": 21,
+    "D3": 20,
+    "D4": 19,
+    "D5": 20
+   }
+  },
+  {
+   "ma": 68,
+   "ten": "Thời trang Tết",
+   "shop": "S9",
+   "gia": {
+    "D1": 452,
+    "D2": 421,
+    "D3": 423,
+    "D4": null,
+    "D5": null
+   }
+  },
+  {
+   "ma": 69,
+   "ten": "Hạt, trái cây sấy",
+   "shop": "S14",
+   "gia": {
+    "D1": 53,
+    "D2": 52,
+    "D3": 51,
+    "D4": 51,
+    "D5": 54
+   }
+  },
+  {
+   "ma": 70,
+   "ten": "Đồ gia dụng",
+   "shop": "S12",
+   "gia": {
+    "D1": 283,
+    "D2": 257,
+    "D3": 263,
+    "D4": 257,
+    "D5": 291
+   }
+  },
+  {
+   "ma": 71,
+   "ten": "Giỏ quà Tết",
+   "shop": "S22",
+   "gia": {
+    "D1": 211,
+    "D2": 210,
+    "D3": 203,
+    "D4": 200,
+    "D5": 202
+   }
+  },
+  {
+   "ma": 72,
+   "ten": "Giỏ quà Tết",
+   "shop": "S11",
+   "gia": {
+    "D1": 301,
+    "D2": 296,
+    "D3": 296,
+    "D4": 287,
+    "D5": 311
+   }
+  },
+  {
+   "ma": 73,
+   "ten": "Thời trang Tết",
+   "shop": "S8",
+   "gia": {
+    "D1": 139,
+    "D2": 133,
+    "D3": 135,
+    "D4": 132,
+    "D5": 134
+   }
+  },
+  {
+   "ma": 74,
+   "ten": "Đồ gia dụng",
+   "shop": "S20",
+   "gia": {
+    "D1": 262,
+    "D2": 247,
+    "D3": 241,
+    "D4": 254,
+    "D5": 266
+   }
+  },
+  {
+   "ma": 75,
+   "ten": "Trang trí Tết",
+   "shop": "S17",
+   "gia": {
+    "D1": 38,
+    "D2": 35,
+    "D3": 36,
+    "D4": 38,
+    "D5": 35
+   }
+  },
+  {
+   "ma": 76,
+   "ten": "Đồ gia dụng",
+   "shop": "S12",
+   "gia": {
+    "D1": 75,
+    "D2": 72,
+    "D3": 75,
+    "D4": 66,
+    "D5": 76
+   }
+  },
+  {
+   "ma": 77,
+   "ten": "Trang trí Tết",
+   "shop": "S17",
+   "gia": {
+    "D1": 25,
+    "D2": 25,
+    "D3": 25,
+    "D4": 22,
+    "D5": 24
+   }
+  },
+  {
+   "ma": 78,
+   "ten": "Giỏ quà Tết",
+   "shop": "S18",
+   "gia": {
+    "D1": 506,
+    "D2": 460,
+    "D3": 471,
+    "D4": 494,
+    "D5": 471
+   }
+  },
+  {
+   "ma": 79,
+   "ten": "Giỏ quà Tết",
+   "shop": "S7",
+   "gia": {
+    "D1": 389,
+    "D2": 367,
+    "D3": 382,
+    "D4": 334,
+    "D5": 379
+   }
+  },
+  {
+   "ma": 80,
+   "ten": "Giỏ quà Tết",
+   "shop": "S7",
+   "gia": {
+    "D1": 179,
+    "D2": 167,
+    "D3": 168,
+    "D4": 156,
+    "D5": 171
+   }
+  }
+ ],
+ "voucher": [
+  {
+   "ma": "V1",
+   "dot": "D1",
+   "don_toi_thieu": 6370,
+   "ti_le": 1,
+   "giam_toi_da": 680
+  },
+  {
+   "ma": "V2",
+   "dot": "D1",
+   "don_toi_thieu": 4780,
+   "ti_le": 1,
+   "giam_toi_da": 430
+  },
+  {
+   "ma": "V3",
+   "dot": "D2",
+   "don_toi_thieu": 3190,
+   "ti_le": 1,
+   "giam_toi_da": 260
+  },
+  {
+   "ma": "V4",
+   "dot": "D2",
+   "don_toi_thieu": 6370,
+   "ti_le": 1,
+   "giam_toi_da": 725
+  },
+  {
+   "ma": "V5",
+   "dot": "D2",
+   "don_toi_thieu": 6370,
+   "ti_le": 1,
+   "giam_toi_da": 585
+  },
+  {
+   "ma": "V6",
+   "dot": "D3",
+   "don_toi_thieu": 3980,
+   "ti_le": 0.1,
+   "giam_toi_da": 455
+  },
+  {
+   "ma": "V7",
+   "dot": "D3",
+   "don_toi_thieu": 6370,
+   "ti_le": 0.12,
+   "giam_toi_da": 1075
+  },
+  {
+   "ma": "V8",
+   "dot": "D3",
+   "don_toi_thieu": 6370,
+   "ti_le": 1,
+   "giam_toi_da": 650
+  },
+  {
+   "ma": "V9",
+   "dot": "D4",
+   "don_toi_thieu": 3190,
+   "ti_le": 1,
+   "giam_toi_da": 295
+  },
+  {
+   "ma": "V10",
+   "dot": "D4",
+   "don_toi_thieu": 6370,
+   "ti_le": 0.15,
+   "giam_toi_da": 1390
+  },
+  {
+   "ma": "V11",
+   "dot": "D4",
+   "don_toi_thieu": 2390,
+   "ti_le": 0.1,
+   "giam_toi_da": 330
+  },
+  {
+   "ma": "V12",
+   "dot": "D5",
+   "don_toi_thieu": 4780,
+   "ti_le": 0.12,
+   "giam_toi_da": 785
+  },
+  {
+   "ma": "V13",
+   "dot": "D5",
+   "don_toi_thieu": 2390,
+   "ti_le": 0.08,
+   "giam_toi_da": 270
+  }
+ ]
+}

@@ -1,0 +1,347 @@
+% !TEX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage{polyglossia}\setdefaultlanguage{vietnamese}
+\usepackage{microtype,booktabs,tabularx,array,enumitem,xcolor,tikz,caption,algorithm,algpseudocode,float}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=3pt,parsep=0pt}
+\captionsetup{font=small,labelfont=bf}
+\definecolor{noel}{HTML}{1E6B4A}\definecolor{tet}{HTML}{B3261E}\definecolor{chan}{HTML}{C2571A}\definecolor{nen}{HTML}{F3EFE6}
+\newcommand{\dien}[1]{\textcolor{chan}{[#1]}}
+\newcommand{\0}{\textcolor{chan}{[\,]}}
+\newtheorem{md}{Mệnh đề}
+\renewcommand{\proofname}{Chứng minh}
+\floatname{algorithm}{Thuật toán}
+\algrenewcommand\algorithmicrequire{\textbf{Đầu vào:}}\algrenewcommand\algorithmicensure{\textbf{Đầu ra:}}
+\frenchspacing\emergencystretch=1.5em
+\title{\vspace{-1.2cm}\textbf{Mua sắm Noel và Tết: tách đơn, chọn ngày sale\\ và voucher để trả ít tiền nhất}\\[4pt]
+\large Báo cáo đồ án môn Tối ưu tổ hợp và ứng dụng}
+\author{Nhóm \dien{số nhóm}: \dien{họ tên, MSHV của tối đa 4 thành viên}\\
+\small Mã nguồn và dữ liệu: \dien{link GitHub repo, để private}}
+\date{\dien{ngày nộp}}
+\begin{document}
+\maketitle
+\begin{abstract}\noindent
+Trước Noel và Tết, một gia đình thường có danh sách hàng chục món cần mua trên sàn thương mại điện tử. Giá thay đổi theo đợt sale, mỗi lần thanh toán chỉ dùng được một voucher của sàn, voucher có ngưỡng đơn tối thiểu và mức giảm trần, còn tách đơn thì tốn thêm phí ship. Báo cáo xét bài toán: mỗi món mua ở đợt sale nào, gộp chung đơn với món nào và dùng voucher nào, để tổng tiền phải trả nhỏ nhất mà hàng vẫn về kịp. Bài toán được mô hình hoá bằng MILP không có đối xứng giữa các đơn, được chứng minh là NP-khó mạnh, và được giải bằng solver, quy hoạch động, nhánh cận, heuristic lấp ngưỡng voucher và mô phỏng luyện kim.
+\end{abstract}
+
+\section{Giới thiệu (Introduction)}
+\paragraph{Bối cảnh.} Trong 9 tháng đầu năm 2026, doanh số trên Shopee, TikTok Shop, Lazada và Tiki đạt gần 442.000 tỷ đồng, tăng khoảng 45\% so với cùng kỳ \cite{cafef}. Cuối năm là lúc người mua phải quyết định nhiều nhất: từ giữa tháng 12 đến Tết Đinh Mùi (mùng 1 là 06/02/2027) có nhiều đợt sale liên tiếp, gồm 25/12, 01/01, 15/01 và 25/01 \cite{lich}. Trong khi đó, đơn vị vận chuyển của Shopee được dự báo ngừng giao từ khoảng 02/02/2027 \cite{ship}.
+
+\paragraph{Người ra quyết định.} Người mua hàng của gia đình, hoặc người mua chung cho một nhóm bạn, một văn phòng. Trong tay họ là danh sách món, kho voucher đã lưu và hạn cần nhận hàng.
+
+\paragraph{Vấn đề.} Trên Shopee, mỗi lần thanh toán chỉ áp được một mã freeship và một mã giảm giá của sàn \cite{shopee}. Vì vậy, gộp tất cả vào một đơn sẽ bỏ phí các voucher còn lại, nhất là khi voucher đã chạm mức giảm trần. Nhưng tách đơn tuỳ tiện thì có đơn không đạt ngưỡng và phải trả ship nhiều lần. Người mua thường tự nhẩm hoặc thử vài cách rồi bỏ cuộc.
+
+\paragraph{Vì sao đáng quan tâm.}
+\begin{itemize}
+\item \textbf{Gần gũi.} Ai từng mua hàng online cũng gặp tình huống này, và kết quả đo được ngay bằng tiền.
+\item \textbf{Thách thức.} Với 24 món và khoảng 15 cách chọn đơn cho mỗi món, số phương án có thể lên tới $15^{24}\approx1{,}7\times10^{28}$. Voucher có ngưỡng còn làm hàm chi phí nhảy bậc: chuyển một món có thể làm cả đơn mất mã.
+\item \textbf{Có thể dùng thật.} Dữ liệu là giá và voucher mà người mua nhìn thấy trên ứng dụng, không cần xin số liệu nội bộ của ai.
+\end{itemize}
+
+\paragraph{Các đánh đổi.} (i) \emph{Chờ hay mua ngay}: đợt sau có thể rẻ hơn nhưng hàng có thể về trễ. (ii) \emph{Tách hay gộp}: tách thì dùng được nhiều voucher, gộp thì ít phí ship. (iii) \emph{Giá món hay ngưỡng voucher}: đôi khi nên mua một món đắt hơn một chút để cả đơn đạt ngưỡng.
+
+\paragraph{Liên hệ với các bài toán đã có.} Họ bài gần nhất là \emph{Internet shopping}: mua một danh sách món từ nhiều shop với tổng chi phí nhỏ nhất \cite{blaz10}, sau đó mở rộng với shop giảm giá theo giá trị mua \cite{blaz14,bulteau}. Ở đó câu hỏi là \emph{mua món này ở shop nào}, và mức giảm gắn với từng shop. Nghiên cứu \cite{joze} nêu rõ coupon chưa được xét. Bài toán của nhóm khác ở bốn điểm: (1) shop của từng món đã chọn sẵn, quyết định là \emph{tách giỏ thành các lần thanh toán}, mỗi lần có thể gồm nhiều shop; (2) voucher thuộc về sàn, mỗi mã dùng một lần, có ngưỡng và mức trần, mỗi lần thanh toán một mã; (3) có chiều thời gian: giá và voucher theo đợt sale, hạn nhận theo từng món; (4) mã freeship có số lượng giới hạn và phải chọn đơn để dùng. Trong phạm vi tài liệu đã tìm, nhóm chưa thấy công trình nào xét đồng thời bốn yếu tố này.
+
+\section{Mô tả bài toán (Problem description)}
+\subsection{Mô hình khái niệm}
+\textbf{Ta quyết định điều gì?} Mỗi món được mua trong lần thanh toán nào. Mỗi lần thanh toán gắn với một đợt sale và nhiều nhất một voucher của sàn. Ngoài ra, chọn lần thanh toán nào được dùng mã freeship.
+
+\textbf{Ta muốn gì?} Tổng tiền phải trả nhỏ nhất: tiền hàng trừ giảm giá cộng phí ship còn lại.
+
+\textbf{Ta bị giới hạn bởi điều gì?}
+\begin{itemize}
+\item Mỗi món mua đúng một lần, ở đợt mà hàng kịp về trước hạn.
+\item Voucher chỉ có hiệu lực nếu tiền hàng của đơn đạt ngưỡng, và mức giảm không vượt trần.
+\item Mỗi voucher dùng một lần. Mỗi đợt có số mã freeship giới hạn.
+\item Trong một lần thanh toán, mỗi shop gửi một kiện riêng và tính một lần phí ship.
+\end{itemize}
+\textbf{Giả thiết.}
+\begin{enumerate}[label=(A\arabic*)]
+\item Giá dự kiến ở từng đợt đã biết; nếu shop có mã riêng thì giá đã trừ mã đó.
+\item Mỗi đợt có nhiều nhất một lần thanh toán không dùng voucher (các món còn lại gộp vào đó).
+\item Phí ship của một shop trong một lần thanh toán là hằng số, không phụ thuộc số món.
+\item Voucher và hàng còn đủ khi đến đợt sale.
+\end{enumerate}
+
+\subsection{Ví dụ số}\label{sec:vd}
+\textbf{Dữ liệu đầu vào.} Gia đình cần mua 8 món của 4 shop, trong 3 đợt. Món 1 và 2 phải có trước Noel nên chỉ mua được ở đợt 1. Mọi số tiền tính bằng nghìn đồng. Đây là số liệu minh hoạ do nhóm đặt ra.
+
+\begin{table}[H]\centering\small
+\caption{Ví dụ 8 món: giá theo đợt và phí ship của shop (nghìn đồng).}\label{tab:vd}
+\begin{tabular}{clcccc}\toprule
+Món & Tên & Shop (phí ship) & Đợt 1: 18/12 & Đợt 2: 25/12 & Đợt 3: 15/01\\\midrule
+1 & Hộp quà Noel & S1 (15) & 180 & -- & --\\
+2 & Dây đèn cây thông & S1 (15) & 85 & -- & --\\
+3 & Hộp hạt dinh dưỡng & S2 (20) & 220 & 205 & 200\\
+4 & Hộp mứt & S2 (20) & 140 & 130 & 135\\
+5 & Cành đào giả & S3 (15) & 125 & 110 & 105\\
+6 & Bao lì xì, liễn & S3 (15) & 70 & 65 & 65\\
+7 & Giỏ quà Tết & S4 (25) & 255 & 255 & 240\\
+8 & Trà sen & S4 (25) & 140 & 125 & 120\\\bottomrule
+\end{tabular}\end{table}
+
+\begin{table}[H]\centering\small
+\caption{Voucher của ví dụ. Mỗi đợt có thêm một mã freeship: giảm tối đa 25 cho đơn từ 50.}\label{tab:vc}
+\begin{tabular}{ccll}\toprule
+Voucher & Đợt & Mức giảm & Đơn tối thiểu\\\midrule
+V1 & 1 (18/12) & 30 & 300\\
+V2 & 2 (25/12) & 10\%, tối đa 40 & 250\\
+V3 & 2 (25/12) & 12\%, tối đa 60 & 400\\
+V4 & 3 (15/01) & 45 & 350\\\bottomrule
+\end{tabular}\end{table}
+
+Có 7 lần thanh toán có thể dùng: bốn lần gắn với V1--V4 và ba lần không voucher, mỗi đợt một lần. Hai món đầu mỗi món có 2 lựa chọn, sáu món sau mỗi món có 7 lựa chọn, tổng cộng $2^2\cdot7^6=470.596$ phương án.
+
+\begin{table}[H]\centering\small
+\caption{Năm phương án của ví dụ. Món ghi trong ngoặc; ``--'' là đơn không voucher.}\label{tab:kq}
+\begin{tabularx}{\linewidth}{lXc}\toprule
+Phương án & Cách chia đơn & Phải trả\\\midrule
+B0: mua hết một lần & V1\{1,\dots,8\} & 1235,0\\
+B1: mỗi món ở đợt rẻ nhất & 18/12 --\{1,2\};\ \ 25/12 --\{4,6\};\ \ V4\{3,5,7,8\} & 1125,0\\
+$S_1$: lấp ngưỡng voucher & V1\{1,2,5\};\ \ 25/12 --\{6\};\ \ V2\{3,4\};\ \ V4\{7,8\} & 1061,5\\
+$S_2$: tối ưu cục bộ & V1\{1,2,6\};\ \ V2\{3,4,5\};\ \ V4\{7,8\} & 1040,0\\
+$\boldsymbol{S^*}$: \textbf{tối ưu} & V1\{1,2,6\};\ \ V3\{3,4,5\};\ \ V4\{7,8\} & \textbf{1026,6}\\\bottomrule
+\end{tabularx}\end{table}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,
+ don/.style={draw=#1,line width=1pt,rounded corners=3pt,fill=nen,text width=4.75cm,align=left,inner sep=5pt,minimum height=2.75cm,anchor=north}]
+\draw[line width=1pt,-{Stealth[length=7pt]}] (-2.6,0)--(13.6,0) node[right]{};
+\fill[noel] (0,0) circle(3pt) node[above=3pt]{\textbf{18/12}};
+\fill[noel] (5.4,0) circle(3pt) node[above=3pt]{\textbf{25/12}};
+\fill[tet] (10.8,0) circle(3pt) node[above=3pt]{\textbf{15/01}};
+\node[don=noel] at (0,-.3) {\textbf{Đơn 1, voucher V1}\\ Món 1, 2, 6: $180+85+70=335$\\ Giảm: $-30$ (đạt ngưỡng 300)\\ Ship: $15+15-25=5$\\[3pt] Trả: \textbf{310,0}};
+\node[don=noel] at (5.4,-.3) {\textbf{Đơn 2, voucher V3}\\ Món 3, 4, 5: \mbox{$205\!+\!130\!+\!110\!=\!445$}\\ Giảm: $-12\%=-53{,}4$\\ Ship: $20+15-25=10$\\[3pt] Trả: \textbf{401,6}};
+\node[don=tet] at (10.8,-.3) {\textbf{Đơn 3, voucher V4}\\ Món 7, 8: $240+120=360$\\ Giảm: $-45$ (đạt ngưỡng 350)\\ Ship: $25-25=0$\\[3pt] Trả: \textbf{315,0}};
+\end{tikzpicture}
+\caption{Phương án tối ưu $S^*$: $310{,}0+401{,}6+315{,}0=1026{,}6$ nghìn đồng.}\label{fig:opt}
+\end{figure}
+
+\textbf{Vì sao $S^*$ khả thi và tối ưu.} Hình~\ref{fig:opt} kiểm tra từng đơn: ngưỡng, mức trần, phí ship và hạn nhận đều thoả. Tính tối ưu được xác nhận bằng hai cách độc lập là quy hoạch động \eqref{dp} và solver MILP, cả hai cùng cho 1026,6.
+
+\textbf{Nhận xét.} $S^*$ rẻ hơn B0 208,4 nghìn (16,9\%) và rẻ hơn B1 98,4 nghìn (8,7\%). Món 6 được mua ngày 18/12 với giá 70, dù đợt sau chỉ 65: trả thêm 5 nghìn để đơn 1 vượt ngưỡng 300 và được giảm 30. Đây là đánh đổi (iii), điều mà quy tắc ``món nào mua lúc rẻ nhất'' bỏ qua.
+
+\section{Mô hình toán (Model formulation)}
+\subsection{Tập hợp và tham số}
+\begin{table}[H]\centering\small\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+$I$, $S$, $D$ & tập món, tập shop, tập đợt sale; $s(i)$ là shop của món $i$\\
+$B$ & tập lần thanh toán: mỗi voucher ứng với một phần tử, cộng một phần tử không voucher cho mỗi đợt; $d(b)$ là đợt của lần $b$\\
+$p_{ib}$ & giá món $i$ ở đợt $d(b)$\\
+$B_i\subseteq B$ & các lần thanh toán mà món $i$ kịp về: ngày của đợt $d(b)$ cộng số ngày giao của shop $s(i)$ không quá hạn của $i$\\
+$m_b,\rho_b,u_b$ & đơn tối thiểu, tỉ lệ giảm và mức giảm tối đa. Voucher giảm thẳng số tiền $u$ có $\rho_b=1$, $u_b=u$. Lần không voucher có $m_b=u_b=0$\\
+$f_s$ & phí ship một kiện của shop $s$\\
+$G,\,M,\,H_d$ & mã freeship giảm tối đa $G$ cho đơn từ $M$; đợt $d$ có $H_d$ mã\\\bottomrule\end{tabularx}\end{table}
+Điểm chính của mô hình là \emph{đồng nhất đơn hàng với voucher}. Cách viết thông thường dùng ``đơn 1, đơn 2, \dots'' rồi gán voucher cho đơn; khi đó đổi tên các đơn cho cùng một lời giải và solver phải duyệt lại nhiều lần. Ở đây mỗi đơn mang tên voucher của nó nên đối xứng này không còn.
+
+\subsection{Biến quyết định}
+\begin{itemize}
+\item $x_{ib}\in\{0,1\}$, $b\in B_i$: bằng 1 nếu món $i$ được mua trong lần thanh toán $b$.
+\item $y_b\in\{0,1\}$: bằng 1 nếu voucher của lần $b$ được áp dụng. \quad $h_b\in\{0,1\}$: bằng 1 nếu lần $b$ dùng mã freeship.
+\item $w_{sb}\in[0,1]$: bằng 1 nếu shop $s$ có hàng trong lần $b$.
+\item $r_b\ge0$: số tiền được giảm. \quad $g_b\ge0$: phí ship còn phải trả.
+\end{itemize}
+Để gọn, đặt $A_b=\sum_{i:\,b\in B_i}p_{ib}x_{ib}$ là tiền hàng của lần $b$.
+
+\subsection{Hàm mục tiêu và ràng buộc}
+\begin{align}
+\min\quad & \sum_{b\in B}\left(A_b-r_b+g_b\right) \label{obj}\\
+\text{v.đ.k.}\quad & \sum_{b\in B_i}x_{ib}=1 && \forall i\in I \label{c1}\\
+& A_b\ge m_b\,y_b && \forall b\in B \label{c2}\\
+& r_b\le u_b\,y_b && \forall b\in B \label{c3}\\
+& r_b\le \rho_b\,A_b && \forall b\in B \label{c4}\\
+& x_{ib}\le w_{s(i)b} && \forall i\in I,\;b\in B_i \label{c5}\\
+& g_b\ge \sum_{s\in S}f_s w_{sb}-G\,h_b && \forall b\in B \label{c6}\\
+& A_b\ge M\,h_b && \forall b\in B \label{c7}\\
+& \sum_{b:\,d(b)=d}h_b\le H_d && \forall d\in D \label{c8}\\
+& x_{ib},y_b,h_b\in\{0,1\},\quad w_{sb}\in[0,1],\quad r_b,g_b\ge0. \label{c9}
+\end{align}
+Mục tiêu \eqref{obj} là tổng tiền phải trả. Ràng buộc \eqref{c1} mua mỗi món đúng một lần và kịp hạn; \eqref{c2} là ngưỡng đơn tối thiểu. Hai ràng buộc \eqref{c3}--\eqref{c4} tuyến tính hoá $r_b=\min(u_b,\rho_bA_b)$: vì mục tiêu muốn $r_b$ lớn nên nó tự bằng giá trị nhỏ hơn. Ràng buộc \eqref{c5} ghi nhận shop có kiện trong đơn. Ràng buộc \eqref{c6} cùng $g_b\ge0$ tuyến tính hoá $g_b=\max(0,\text{ship}-Gh_b)$. Cuối cùng \eqref{c7}--\eqref{c8} là điều kiện và số lượng mã freeship.
+
+\textbf{Kích thước.} Mô hình có tối đa $|I||B|+2|B|$ biến nhị phân và $O\bigl((|I|+|S|)|B|\bigr)$ biến liên tục, ràng buộc. Với 24 món và 15 lần thanh toán, đó là khoảng 400 biến nhị phân.
+
+\subsection{Tính chất}
+\begin{md}\label{md:dg}
+Khi đã biết mỗi món thuộc lần thanh toán nào, cách dùng voucher và freeship tối ưu là: áp voucher cho mọi lần có $A_b\ge m_b$; trong mỗi đợt $d$, trao mã freeship cho $H_d$ lần có $\min(G,\text{ship}_b)$ lớn nhất trong số các lần có $A_b\ge M$.
+\end{md}
+\begin{proof}
+Mức giảm không âm nên áp voucher khi đủ ngưỡng không bao giờ thiệt. Dùng freeship cho lần $b$ tiết kiệm đúng $\min(G,\text{ship}_b)$, các lần độc lập với nhau và chỉ bị giới hạn bởi số mã $H_d$, nên chọn các giá trị lớn nhất là tối ưu.
+\end{proof}
+Vì vậy thuật toán xấp xỉ chỉ cần tìm cách gán món; phần còn lại tính được ngay.
+
+\begin{md} Bài toán là NP-khó mạnh, kể cả khi chỉ có một đợt sale, một shop, không phí ship và mọi voucher đều giảm thẳng cùng một số tiền.\end{md}
+\begin{proof}
+Quy dẫn từ 3-PARTITION \cite{garey}: cho $3q$ số nguyên $a_i$ có tổng $qT$ với $T/4<a_i<T/2$, hỏi có chia được thành $q$ bộ ba cùng tổng $T$ không. Tạo $3q$ món giá $a_i$ và $q$ voucher giảm 1 đồng cho đơn từ $T$. Trả được không quá $qT-q$ khi và chỉ khi cả $q$ voucher đều được dùng, tức $q$ đơn đều có tiền hàng ít nhất $T$. Tổng giá là $qT$ nên mỗi đơn đúng bằng $T$, và do $T/4<a_i<T/2$ mỗi đơn gồm đúng ba món. Đó chính là một lời giải của 3-PARTITION; chiều ngược lại hiển nhiên.
+\end{proof}
+
+\section{Phương pháp giải (Methods)}
+\subsection{Phương pháp chính xác}
+\textbf{E1. MILP bằng solver.} Giải trực tiếp \eqref{obj}--\eqref{c9} bằng Gurobi hoặc CPLEX, khởi tạo bằng lời giải của heuristic. Điểm yếu cần theo dõi: khi nới lỏng, $y_b$ có thể nhận giá trị lẻ, nên một đơn mới đạt nửa ngưỡng vẫn được hưởng nửa mức giảm. Cận dưới vì thế lạc quan hơn thực tế, và giỏ càng lớn thì càng mất thời gian để chứng minh tối ưu.
+
+\textbf{E2. Quy hoạch động trên tập con.} Xét lần lượt các lần thanh toán, nhóm theo đợt. Gọi $F(b,R,h)$ là chi phí nhỏ nhất khi đã xét đến lần $b$, đã mua tập món $R$ và đã dùng $h$ mã freeship trong đợt hiện tại. Khi đó
+\begin{equation}
+F(b,R,h)=\min_{T\subseteq R,\;\eta\in\{0,1\}}\bigl\{F(b-1,\,R\setminus T,\,h-\eta)+c_b(T,\eta)\bigr\}, \label{dp}
+\end{equation}
+với $c_b(T,\eta)$ là tiền phải trả của đơn $b$ gồm các món $T$ ($\eta=1$ nếu dùng freeship), bằng $\infty$ nếu có món không kịp hạn hoặc không đủ điều kiện freeship. Sang đợt mới thì đặt lại $h=0$. Độ phức tạp là $O(|B|\,H\,3^{n})$ với $H=1+\max_dH_d$, nên chỉ dùng được cho khoảng 14 món, nhưng kết quả là mốc chắc chắn để kiểm tra các phương pháp khác.
+
+\textbf{E3. Nhánh cận.} Xếp món theo giá giảm dần, lần lượt gán từng món vào một lần thanh toán, đi sâu trước và thử trước lần làm chi phí tăng ít nhất. Tại một nút có tập món đã gán $J$, gọi $A_b(J)$ là tiền hàng hiện có của đơn $b$ và $\bar A_b=A_b(J)+\sum_{i\notin J,\,b\in B_i}p_{ib}$ là tiền hàng tối đa có thể đạt. Cận dưới là
+\begin{equation}
+LB=\sum_{b}A_b(J)+\sum_{i\notin J}\min_{b\in B_i}p_{ib}-\sum_{b:\,\bar A_b\ge m_b}\min(u_b,\rho_b\bar A_b)+\sum_{d}\Bigl(\text{ship}_d(J)-\text{top}_{H_d}(J)\Bigr), \label{lb}
+\end{equation}
+trong đó $\text{ship}_d(J)$ là tổng phí ship đã phát sinh ở đợt $d$ và $\text{top}_{H_d}(J)$ là tổng $H_d$ giá trị $\min(G,\text{ship}_b)$ lớn nhất của đợt đó. Cận hợp lệ vì: món chưa gán tốn ít nhất giá rẻ nhất của nó; mức giảm tăng theo tiền hàng nên không vượt giá trị tại $\bar A_b$; và thêm một kiện hàng làm phí ship tăng ít nhất bằng phần freeship tăng thêm. Cắt nhánh khi $LB$ không nhỏ hơn lời giải tốt nhất đang có.
+
+\subsection{Phương pháp xấp xỉ}
+\textbf{H1. Lấp ngưỡng voucher} (heuristic chuyên biệt, Thuật toán~\ref{alg:h1}). Ý tưởng bắt chước người mua giỏi: ban đầu mỗi món nằm ở đợt rẻ nhất, không voucher; sau đó mở từng voucher bằng cách kéo vào những món ít thiệt nhất cho đến khi vừa đạt ngưỡng.
+
+\begin{algorithm}[H]\small\caption{Lấp ngưỡng voucher (H1)}\label{alg:h1}
+\begin{algorithmic}[1]
+\Require giỏ hàng, voucher, phí ship \Ensure cách gán món $a$
+\State gán mỗi món vào lần không voucher của đợt rẻ nhất mà món kịp hạn (bằng giá thì lấy đợt sớm)
+\Repeat
+\ForAll{voucher $b$ chưa mở}
+\State $a'\gets a$
+\While{tiền hàng của $b$ trong $a'$ chưa đạt $m_b$ và còn món kéo được}
+\State \parbox[t]{.84\linewidth}{\raggedright với mỗi món $i$ đang ở đơn không voucher và $b\in B_i$, tính $\theta_i=(p_{ib}-p_{i,a_i}+\phi_i)/p_{ib}$, trong đó $\phi_i=f_{s(i)}$ nếu $b$ chưa có món nào của shop $s(i)$, ngược lại $\phi_i=0$\strut}
+\State chuyển món có $\theta_i$ nhỏ nhất vào $b$ trong $a'$ (bằng nhau thì lấy món đắt hơn)
+\EndWhile
+\State nếu đạt ngưỡng, tính chi phí $Z(a')$ theo Mệnh đề~\ref{md:dg}
+\EndFor
+\State nếu phương án tốt nhất trong các $a'$ rẻ hơn $a$ thì $a\gets a'$
+\Until{không voucher nào làm giảm chi phí}
+\end{algorithmic}\end{algorithm}
+
+Trên ví dụ ở mục~\ref{sec:vd}, chi phí ban đầu là 1170. H1 lần lượt mở V2 (1126,5), V4 (1081,5), V1 (1061,5) rồi dừng ở $S_1$. Tìm kiếm cục bộ với hai phép ``chuyển một món'' và ``đổi chỗ hai món'' đi tiếp đến $S_2$ (1040,0) rồi mắc kẹt: muốn đổi V2 lấy V3 phải chuyển cả ba món 3, 4, 5 cùng lúc, còn chuyển từng món thì V3 chưa đạt ngưỡng 400 nên chi phí tăng. Vì vậy metaheuristic cần một phép lân cận lớn hơn và khả năng chấp nhận bước lùi.
+
+\textbf{H2. Mô phỏng luyện kim} (metaheuristic, Thuật toán~\ref{alg:sa}) \cite{kirkpatrick}.
+\begin{itemize}
+\item \emph{Biểu diễn}: vectơ $a$ với $a_i\in B_i$. Mọi vectơ như vậy đều khả thi nên không cần hàm phạt.
+\item \emph{Lân cận}: (a) chuyển một món sang lần khác, xác suất 0,5; (b) đổi chỗ hai món, 0,3; (c) chuyển tất cả món cùng shop trong một đơn sang lần khác, 0,1; (d) đổi toàn bộ món giữa hai lần thanh toán, 0,1. Bỏ qua nếu có món không kịp hạn.
+\item \emph{Đánh giá}: chỉ tính lại hai đơn bị đổi và mã freeship của các đợt liên quan, theo Mệnh đề~\ref{md:dg}.
+\end{itemize}
+
+\begin{algorithm}[H]\small\caption{Mô phỏng luyện kim (H2)}\label{alg:sa}
+\begin{algorithmic}[1]
+\Require lời giải $a$ của H1, nhiệt độ $T_0$, $T_{\min}$, hệ số $\alpha$, số bước mỗi mức $L$ \Ensure $a^{best}$
+\State $a^{best}\gets a$; $T\gets T_0$
+\While{$T>T_{\min}$ và chưa hết thời gian}
+\For{$\ell=1,\dots,L$}
+\State chọn $a'$ bằng một trong các phép (a)--(d); $\delta\gets Z(a')-Z(a)$
+\State \textbf{nếu} $\delta\le0$ hoặc $\text{rand}()<e^{-\delta/T}$ \textbf{thì} $a\gets a'$; cập nhật $a^{best}$ nếu rẻ hơn
+\EndFor
+\State $T\gets\alpha T$
+\EndWhile
+\end{algorithmic}\end{algorithm}
+Tham số dự kiến: $T_0$ bằng mức giảm trung bình của các voucher, $T_{\min}=0{,}2$ nghìn đồng, $\alpha\in\{0{,}90;0{,}95;0{,}98\}$, $L=20n$. Bộ tham số cuối được chọn trên dữ liệu tinh chỉnh riêng, không dùng chung với dữ liệu so sánh.
+
+\textbf{Mốc so sánh.} B0, \emph{mua hết một lần}: cả giỏ ở đợt đầu, một đơn, dùng voucher tốt nhất. B1, \emph{canh giá rẻ nhất}: mỗi món ở đợt rẻ nhất còn kịp hạn, mỗi đợt một đơn với voucher tốt nhất. Hai mốc này mô tả hai thói quen mua sắm phổ biến.
+
+\section{Dữ liệu (Data collection and generation)}
+\subsection{Căn cứ thực tế}
+\begin{table}[H]\centering\small
+\caption{Thông tin công khai dùng để đặt tham số.}\label{tab:nguon}
+\begin{tabularx}{\linewidth}{lXl}\toprule
+Yếu tố & Thông tin tham khảo & Nguồn\\\midrule
+Quy tắc áp mã & Mỗi lần thanh toán: 1 mã freeship, 1 mã của sàn, 1 mã của shop & \cite{shopee}\\
+Đợt sale & 25/12, 01/01, 15/01, 25/01 (dự báo theo chu kỳ hằng tháng) & \cite{lich}\\
+Hạn giao Tết & Dự báo ngừng giao từ 02/02/2027; nên đặt xong trước 27/01 & \cite{ship}\\
+Dạng voucher & Ví dụ: giảm 12\% tối đa 300 nghìn cho đơn từ 1 triệu; freeship tối đa 40 nghìn cho đơn từ 50 nghìn & \cite{bz}\\
+Giỏ quà Tết & 109 nghìn đến 2,289 triệu đồng; bình dân 208--378 nghìn & \cite{dnhn,tt}\\
+Mứt; hạt & 42--215 nghìn/hộp; 39--240,8 nghìn/hộp & \cite{vn}\\\bottomrule
+\end{tabularx}\end{table}
+
+\subsection{Giỏ hàng tình huống: Noel và Tết, 24 món}
+Giỏ hàng của một gia đình gồm 24 món thuộc 7 shop, 5 đợt mua (18/12, 25/12, 01/01, 15/01, 25/01) và 10 voucher. Năm món Noel phải nhận trước 23/12, một món trước 10/01, các món còn lại trước 31/01. Tổng giá ở đợt đầu là 4 triệu đồng. Giá là \emph{giá minh hoạ}: mứt, hạt và giỏ quà được đặt trong các khoảng ở Bảng~\ref{tab:nguon}, các nhóm hàng khác, mức giảm theo đợt và voucher là giả định của nhóm. File: \texttt{gio\_hang\_tet\_24\_mon.json}. \dien{Nếu kịp, thay bằng giá chụp từ giỏ hàng thật của nhóm, ghi ngày chụp.}
+
+\subsection{Dữ liệu sinh}
+Để so sánh thuật toán, nhóm sinh 50 giỏ hàng với 10 kích thước, mỗi kích thước 5 giỏ. Giỏ nhỏ ứng với một người, giỏ 60--120 món ứng với mua chung cho văn phòng hoặc khu trọ. Cách sinh:
+\begin{itemize}
+\item \textbf{Shop}: khoảng $n/3{,}5$ shop thuộc 9 nhóm hàng, 20\% bán đồ Noel. Phí ship 20--45 nghìn, giao 2--5 ngày.
+\item \textbf{Món}: giá gốc lấy theo phân phối log-đều trong khoảng giá của nhóm hàng. Giá giảm ngẫu nhiên 0--10\% ở 25/12, 0--8\% ở 01/01, 0--15\% ở 15/01, và từ tăng 5\% đến giảm 10\% ở 25/01.
+\item \textbf{Hạn nhận}: 20\% món Noel trước 23/12; trong các món còn lại, 15\% cần trước 10/01, số khác trước 31/01.
+\item \textbf{Voucher}: mỗi đợt 2--3 mã. Ngưỡng bằng 15, 20, 25, 30 hoặc 40\% tổng giỏ. Một nửa giảm thẳng 8--12\% ngưỡng; một nửa giảm 8, 10, 12 hoặc 15\%, mức trần bằng 1--1,5 lần mức giảm tại ngưỡng.
+\item \textbf{Freeship}: mỗi đợt một mã, giảm tối đa 40 nghìn cho đơn từ 50 nghìn.
+\end{itemize}
+
+\begin{table}[H]\centering\small
+\caption{Thiết kế thí nghiệm trên 50 giỏ sinh.}\label{tab:tk}
+\begin{tabular}{lccl}\toprule
+Nhóm & Số món $n$ & Số giỏ & Phương pháp chạy\\\midrule
+Nhỏ & 8, 10, 12, 14 & 20 & E1, E2, E3, H1, H2, B0, B1\\
+Vừa & 20, 30, 40 & 15 & E1, E3, H1, H2, B0, B1\\
+Lớn & 60, 80, 120 & 15 & E1 (giới hạn giờ), H1, H2, B0, B1\\\bottomrule
+\end{tabular}\end{table}
+
+\section{Kết quả thực nghiệm (Results)}
+\subsection{Cách đo}
+Mọi phương pháp chạy trên cùng một máy \dien{CPU, RAM, phiên bản solver}, giới hạn 600 giây mỗi giỏ. H2 chạy 10 lần với 10 hạt giống, báo cáo trung bình và độ lệch chuẩn. Các chỉ số:
+\begin{itemize}
+\item \textbf{Gap} $=100(Z-Z^*)/Z^*$ với $Z^*$ là giá trị tối ưu. Nếu chưa chứng minh được tối ưu, dùng cận dưới tốt nhất của solver và ghi rõ.
+\item \textbf{Tiết kiệm} $=100(Z_{B0}-Z)/Z_{B0}$, và số tiền tương ứng.
+\item \textbf{Thời gian chạy} và \textbf{số giỏ chứng minh được tối ưu}.
+\end{itemize}
+\textbf{Kiểm chứng trên ví dụ.} E1, E2, E3 phải cho 1026,6; H1 phải cho 1061,5; B0 và B1 phải cho 1235 và 1125 (Bảng~\ref{tab:kq}).
+
+\subsection{So sánh phương pháp chính xác và xấp xỉ}
+\begin{table}[H]\centering\small
+\caption{Kết quả trung bình trên 5 giỏ mỗi kích thước. \emph{Các ô \textcolor{chan}{[\,]} chờ số liệu từ chương trình của nhóm.}}\label{tab:bm}
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{c|ccc|cc|cc|cc|cc|cc}\toprule
+& \multicolumn{3}{c|}{E1 (solver)} & \multicolumn{2}{c|}{E2 (QHĐ)} & \multicolumn{2}{c|}{E3 (nhánh cận)} & \multicolumn{2}{c|}{H1} & \multicolumn{2}{c|}{H2} & B0 & B1\\
+$n$ & $Z$ & tối ưu & giây & $Z$ & giây & $Z$ & giây & gap\% & giây & gap\% & giây & gap\% & gap\%\\\midrule
+8 & \0&\0/5&\0&\0&\0&\0&\0&\0&\0&\0&\0&\0&\0\\
+10 & \0&\0/5&\0&\0&\0&\0&\0&\0&\0&\0&\0&\0&\0\\
+12 & \0&\0/5&\0&\0&\0&\0&\0&\0&\0&\0&\0&\0&\0\\
+14 & \0&\0/5&\0&\0&\0&\0&\0&\0&\0&\0&\0&\0&\0\\
+20 & \0&\0/5&\0&--&--&\0&\0&\0&\0&\0&\0&\0&\0\\
+30 & \0&\0/5&\0&--&--&\0&\0&\0&\0&\0&\0&\0&\0\\
+40 & \0&\0/5&\0&--&--&\0&\0&\0&\0&\0&\0&\0&\0\\
+60 & \0&\0/5&\0&--&--&--&--&\0&\0&\0&\0&\0&\0\\
+80 & \0&\0/5&\0&--&--&--&--&\0&\0&\0&\0&\0&\0\\
+120 & \0&\0/5&\0&--&--&--&--&\0&\0&\0&\0&\0&\0\\\bottomrule
+\end{tabular}\end{table}
+Ba câu hỏi cần trả lời: (Q1) Đến cỡ giỏ nào thì từng phương pháp chính xác còn chứng minh được tối ưu? (Q2) H2 cách tối ưu bao xa và tốt hơn H1 bao nhiêu? (Q3) Khi nào nên dùng H2 thay cho solver? \dien{Viết 1--2 đoạn nhận xét sau khi có số liệu.}
+
+\subsection{Giỏ hàng Noel và Tết}
+\begin{table}[H]\centering\small
+\caption{Giỏ 24 món: số tiền phải trả (nghìn đồng).}\label{tab:real}
+\begin{tabular}{lccccc}\toprule
+Phương án & Tiền hàng & Giảm giá & Ship & Phải trả & Tiết kiệm so với B0\\\midrule
+B0: mua hết một lần & \0&\0&\0&\0&--\\
+B1: canh giá rẻ nhất & \0&\0&\0&\0&\0\,\%\\
+H1: lấp ngưỡng voucher & \0&\0&\0&\0&\0\,\%\\
+H2: mô phỏng luyện kim & \0&\0&\0&\0&\0\,\%\\
+E1: tối ưu & \0&\0&\0&\0&\0\,\%\\\bottomrule
+\end{tabular}\end{table}
+Nhóm khảo sát thêm ba tình huống: bỏ các đợt sau 01/01 để đo \emph{cái giá của việc mua sớm}; tăng phí ship gấp đôi để xem khi nào nên gộp đơn; và giá ở các đợt sau cao hơn dự kiến 5\% để kiểm tra kế hoạch có còn tốt. \dien{Chèn hai hình: (a) lịch mua tối ưu theo mẫu Hình~\ref{fig:opt}; (b) thời gian chạy theo $n$, trục tung thang log.}
+
+\section{Kết luận (Conclusions)}
+Báo cáo biến việc mua sắm cuối năm thành bài toán tối ưu tổ hợp: chia giỏ hàng thành các lần thanh toán theo đợt sale và voucher. Ba kết quả đã có là: (1) mô hình MILP đồng nhất đơn hàng với voucher, loại bỏ đối xứng giữa các đơn; (2) chứng minh bài toán NP-khó mạnh; (3) trên ví dụ 8 món, phương án tối ưu rẻ hơn mua hết một lần 16,9\% và rẻ hơn canh giá từng món 8,7\%. \dien{Bổ sung kết luận từ Bảng~\ref{tab:bm} và~\ref{tab:real}.}
+
+\textbf{Gợi ý cho người mua.} Ví dụ cho thấy hai kinh nghiệm: kiểm tra ngưỡng voucher trước khi chọn món rẻ nhất, và thử chuyển \emph{cả nhóm} món sang voucher lớn hơn thay vì từng món.
+
+\textbf{Hạn chế.} Giá của đợt sale tương lai chỉ là dự đoán, voucher có thể hết lượt, và mã của shop chưa được mô hình hoá riêng.
+
+\textbf{Hướng phát triển.} (i) Tối ưu bền vững khi giá tương lai không chắc chắn, hoặc lập lại kế hoạch sau mỗi đợt sale. (ii) Cho phép chọn giữa nhiều shop bán cùng một món, tức là ghép với bài toán Internet shopping. (iii) Thêm mã của shop và hoàn xu.
+
+{\small
+\begin{thebibliography}{99}\setlength{\itemsep}{1pt}\raggedright
+\bibitem{cafef} CafeF. Người Việt chi hơn 440.000 tỷ đồng mua sắm online. 2026. \url{https://cafef.vn/nguoi-viet-chi-hon-440000-ty-dong-mua-sam-online-188261030191936965.chn}
+\bibitem{lich} Blog Mã Giảm Giá. Lịch sale Shopee tháng 12/2026. \url{https://blogmagiamgia.vn/tin-khuyen-mai/lich-sale-shopee-thang-12-2026}
+\bibitem{ship} Viettel Store. Shipper ngày mấy nghỉ Tết 2027. \url{https://viettelstore.vn/tin-tuc/shipper-ngay-may-nghi-tet-2027}
+\bibitem{shopee} Shopee Blog. Miễn phí vận chuyển Shopee. \url{https://shopee.vn/blog/?p=195355}
+\bibitem{blaz10} J. Blazewicz, M. Y. Kovalyov, J. Musial, A. P. Urbanski, A. Wojciechowski. Internet shopping optimization problem. \emph{Int. J. Applied Mathematics and Computer Science} 20, 385--390, 2010.
+\bibitem{blaz14} J. Blazewicz, P. Bouvry, M. Y. Kovalyov, J. Musial. Internet shopping with price sensitive discounts. \emph{4OR} 12, 35--48, 2014. doi:10.1007/s10288-013-0230-7
+\bibitem{bulteau} L. Bulteau, D. Hermelin, D. Knop et al. The clever shopper problem. \emph{Theory of Computing Systems} 64, 17--34, 2020. doi:10.1007/s00224-019-09917-z
+\bibitem{joze} J. Józefczyk, M. Ławrynowicz. Heuristic algorithms for the Internet shopping optimization problem with price sensitivity discounts. \emph{Kybernetes} 47(4), 831--852, 2018. doi:10.1108/K-07-2017-0264
+\bibitem{garey} M. R. Garey, D. S. Johnson. \emph{Computers and Intractability}. W. H. Freeman, 1979.
+\bibitem{kirkpatrick} S. Kirkpatrick, C. D. Gelatt, M. P. Vecchi. Optimization by simulated annealing. \emph{Science} 220(4598), 671--680, 1983.
+\bibitem{bz} Bzoomin. Mã khuyến mãi Shopee mới nhất tháng 12/2026. \url{https://bzoomin.com/ma-khuyen-mai-shopee-moi-nhat/}
+\bibitem{dnhn} Doanh nghiệp Hội nhập. Hàng Việt chiếm ưu thế mùa Tết. 2026. \url{https://doanhnghiephoinhap.vn/hang-viet-chiem-uu-the-mua-tet-doanh-nghiep-can-nang-chuan-chat-luong-156789.html}
+\bibitem{tt} Tuổi Trẻ. Siêu thị tung khuyến mãi giỏ quà Tết, mua sớm lợi hơn. 2026. \url{https://tuoitre.vn/sieu-thi-tung-khuyen-mai-gio-qua-tet-mua-som-loi-hon-100261211143950025.htm}
+\bibitem{vn} Vietnam.vn. Đa dạng sản phẩm bánh kẹo Tết. 2026. \url{https://www.vietnam.vn/da-dang-san-pham-banh-keo-tet}
+\end{thebibliography}}
+\end{document}
